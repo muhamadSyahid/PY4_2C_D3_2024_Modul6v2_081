@@ -265,17 +265,26 @@ class _LogViewState extends State<LogView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // floatingActionButton: FloatingActionButton(
-      //   onPressed: () =>
-      //       _goToEditor(), // Panggil fungsi dialog yang baru dibuat
-      //   child: const Icon(Icons.add),
-      // ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.push(context,
-            MaterialPageRoute(builder: (context) => const VisionView())),
-        child: const Icon(Icons.camera_alt),
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          FloatingActionButton.small(
+            heroTag: 'fab-camera',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const VisionView()),
+            ),
+            child: const Icon(Icons.camera_alt),
+          ),
+          const SizedBox(height: 12),
+          FloatingActionButton(
+            heroTag: 'fab-add-log',
+            onPressed: () => _goToEditor(),
+            child: const Icon(Icons.add),
+          ),
+        ],
       ),
-
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(

@@ -34,6 +34,37 @@ class VisionController extends ChangeNotifier with WidgetsBindingObserver {
   String _targetLabel = 'D40 POTHOLE';
   DateTime _lastTargetUpdate = DateTime.now();
 
+  static const List<_MockDamageProfile> _rddProfiles = [
+    _MockDamageProfile(
+      code: 'D00',
+      label: 'LONGITUDINAL CRACK',
+      widthFactor: 0.13,
+      heightFactor: 0.36,
+      weight: 35,
+    ),
+    _MockDamageProfile(
+      code: 'D10',
+      label: 'TRANSVERSE CRACK',
+      widthFactor: 0.34,
+      heightFactor: 0.14,
+      weight: 25,
+    ),
+    _MockDamageProfile(
+      code: 'D20',
+      label: 'ALLIGATOR CRACK',
+      widthFactor: 0.25,
+      heightFactor: 0.23,
+      weight: 20,
+    ),
+    _MockDamageProfile(
+      code: 'D40',
+      label: 'POTHOLE',
+      widthFactor: 0.22,
+      heightFactor: 0.24,
+      weight: 20,
+    ),
+  ];
+
   List<DetectionResult> get currentResults => _currentResults;
 
   VisionController() {
@@ -175,21 +206,31 @@ class VisionController extends ChangeNotifier with WidgetsBindingObserver {
     return 0.72 + _random.nextDouble() * 0.24;
   }
 
+  _MockDamageProfile _pickDamageProfile() {
+    final int totalWeight = _rddProfiles.fold(
+      0,
+      (int sum, _MockDamageProfile profile) => sum + profile.weight,
+    );
+    int ticket = _random.nextInt(totalWeight);
+    for (final _MockDamageProfile profile in _rddProfiles) {
+      ticket -= profile.weight;
+      if (ticket < 0) {
+        return profile;
+      }
+    }
+    return _rddProfiles.last;
+  }
+
   void _simulateDetectionTick() {
-    final bool isCrack = _random.nextBool();
+    final _MockDamageProfile selected = _pickDamageProfile();
 
     // Simulated RDD-2022 classes for road-surface damage only.
-    _targetLabel = isCrack ? 'D00 LONGITUDINAL CRACK' : 'D40 POTHOLE';
+    _targetLabel = '${selected.code} ${selected.label}';
     _targetCenter =
         _nextCenter(around: _targetCenter, dxMax: 0.18, dyMax: 0.16);
 
-    if (isCrack) {
-      _targetWidthFactor = 0.13;
-      _targetHeightFactor = 0.36;
-    } else {
-      _targetWidthFactor = 0.22;
-      _targetHeightFactor = 0.24;
-    }
+    _targetWidthFactor = selected.widthFactor;
+    _targetHeightFactor = selected.heightFactor;
 
     _targetScore = _nextScore();
   }
@@ -328,4 +369,20 @@ class VisionController extends ChangeNotifier with WidgetsBindingObserver {
     resultsNotifier.dispose();
     super.dispose();
   }
+}
+
+class _MockDamageProfile {
+  final String code;
+  final String label;
+  final double widthFactor;
+  final double heightFactor;
+  final int weight;
+
+  const _MockDamageProfile({
+    required this.code,
+    required this.label,
+    required this.widthFactor,
+    required this.heightFactor,
+    required this.weight,
+  });
 }

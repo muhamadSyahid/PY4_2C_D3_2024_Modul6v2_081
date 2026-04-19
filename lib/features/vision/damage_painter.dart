@@ -7,12 +7,20 @@ class DamagePainter extends CustomPainter {
 
   const DamagePainter(this.results);
 
+  Color _resolveDamageColor(String label) {
+    if (label.startsWith('D40')) {
+      return Colors.redAccent;
+    }
+    if (label.startsWith('D20')) {
+      return const Color(0xFFFF8F00);
+    }
+    return const Color(0xFFFFB74D);
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     for (final result in results) {
-      final bool isCrack = result.label.contains('CRACK');
-      final Color boxColor =
-          isCrack ? const Color(0xFFFFB74D) : Colors.redAccent;
+      final Color boxColor = _resolveDamageColor(result.label);
       final rect = result.toRect(size);
       final outlinePaint = Paint()
         ..color = boxColor

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:logbook_app_081/features/vision/dto/detection_result.dart';
 import 'package:logbook_app_081/features/vision/damage_painter.dart';
+import 'package:logbook_app_081/features/vision/processing/pcd_processing_page.dart';
 import 'package:logbook_app_081/features/vision/vision_controller.dart';
 
 class VisionView extends StatefulWidget {
@@ -15,6 +16,7 @@ class VisionView extends StatefulWidget {
 class _VisionViewState extends State<VisionView> {
   late VisionController _visionController;
   static const double _portraitViewportRatio = 9 / 16;
+  bool _isCapturing = false;
 
   @override
   void initState() {
@@ -107,6 +109,20 @@ class _VisionViewState extends State<VisionView> {
             mainAxisSize: MainAxisSize.min,
             children: [
               FloatingActionButton.small(
+                heroTag: 'capture-btn',
+                backgroundColor: Colors.white,
+                foregroundColor: Colors.black87,
+                onPressed: _isCapturing ? null : _captureAndOpenPcd,
+                child: _isCapturing
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.photo_camera),
+              ),
+              const SizedBox(height: 12),
+              FloatingActionButton.small(
                 heroTag: 'torch-btn',
                 backgroundColor:
                     _visionController.isTorchOn ? Colors.amber : Colors.white,
@@ -140,6 +156,48 @@ class _VisionViewState extends State<VisionView> {
         ),
       ],
     );
+  }
+
+  Future<void> _captureAndOpenPcd() async {
+    if (_isCapturing) {
+      return;
+    }
+
+    final cameraController = _visionController.controller;
+    if (cameraController == null || !cameraController.value.isInitialized) {
+      return;
+    }
+
+    setState(() {
+      _isCapturing = true;
+    });
+
+    try {
+      final XFile file = await cameraController.takePicture();
+      if (!mounted) {
+        return;
+      }
+
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => PcdProcessingPage(imagePath: file.path),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to capture image: $e')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isCapturing = false;
+        });
+      }
+    }
   }
 
   Widget _buildLoadingState() {
