@@ -1,14 +1,18 @@
-**PY4_2C_D3_2024_Modul5_081**
-
-```Offline Mode``` 
-![Project screenshot](/screenshot/modul5/photo_2026-03-12_21-03-55.jpg) 
+**PY4_2C_D3_2024_Modul6v2_081**
+ 
+```Tracking```
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_17_08_44_59_017_com_example_logbook_app_081.jpg) 
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_17_08_45_02_657_com_example_logbook_app_081.jpg)
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_17_08_44_56_462_com_example_logbook_app_081.jpg) 
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_17_08_44_56_462_com_example_logbook_app_081.jpg)
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_19_23_16_31_536_com_example_logbook_app_081.jpg) 
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_19_23_16_40_257_com_example_logbook_app_081.jpg) 
 ```Filter```
-![Project screenshot](/screenshot/modul5/photo_2026-03-12_17-19-05.jpg)
-```Different Categories Color```
-![Project screenshot](/screenshot/modul5/photo_2026-03-12_17-20-28.jpg)
-```No Data Image```
-![Project screenshot](/screenshot/modul5/photo_2026-03-12_17-20-30.jpg) 
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_19_23_16_43_824_com_example_logbook_app_081.jpg) 
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_19_23_16_52_429_com_example_logbook_app_081.jpg) 
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_19_23_16_54_459_com_example_logbook_app_081.jpg) 
+![Project screenshot](/screenshot/modul6/Screenshot_2026_04_19_23_16_57_695_com_example_logbook_app_081.jpg) 
 
 ## Lesson Learnt
 
-Resolusi kamera yang lebih tinggi seperti `max` atau `ultraHigh` memang memberi detail visual yang lebih tajam, tetapi beban pemrosesan, panas perangkat, dan latensi preview ikut naik. Untuk aplikasi patroli jalan raya, detail ekstra sering tidak sebanding dengan penurunan FPS dan risiko frame drop, jadi preset sedang biasanya lebih stabil untuk alur deteksi real-time.
+PCD telah berhasil diterapkan untuk gambar hasil potret camera. Hal ini tentu saja seperti kemeningan kecil dari saya. Semoga dengan pembelajaran ini saya dapat menjadi lebih baik lagi dikemudian hari dan lebih profesional untuk mendapatkan karir cemerlang.
